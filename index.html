@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Portfolio</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f8f9fc;
+color:#333;
+}
+
+section{
+padding:80px 10%;
+}
+
+h2{
+font-size:40px;
+margin-bottom:20px;
+text-align:center;
+color:#1e293b;
+}
+
+p{
+line-height:1.8;
+}
+
+/* NAVBAR */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:#fff;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 10%;
+z-index:1000;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+background:linear-gradient(45deg,#4f46e5,#c026d3);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:20px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#333;
+font-weight:600;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#4f46e5;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding-top:120px;
+}
+
+.hero-content{
+width:50%;
+}
+
+.hero-content h4{
+font-size:20px;
+margin-bottom:10px;
+}
+
+.hero-content h1{
+font-size:60px;
+color:#0f172a;
+margin-bottom:20px;
+}
+
+.hero-content h3{
+font-size:25px;
+color:#64748b;
+margin-bottom:20px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 30px;
+background:linear-gradient(45deg,#4f46e5,#c026d3);
+color:#fff;
+text-decoration:none;
+border-radius:50px;
+margin-top:20px;
+}
+
+.hero-image{
+width:40%;
+position:relative;
+}
+
+.hero-image img{
+width:100%;
+border-radius:20px;
+}
+
+.hero-shape{
+position:absolute;
+top:-40px;
+right:-40px;
+width:100%;
+height:100%;
+background:linear-gradient(45deg,#4f46e5,#c026d3);
+border-radius:50% 20% 50% 20%;
+z-index:-1;
+}
+
+/* COUNTER */
+
+.counter{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin-top:50px;
+}
+
+.card{
+background:#fff;
+padding:30px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+font-size:35px;
+color:#4f46e5;
+}
+
+/* ABOUT */
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.about-grid img{
+width:100%;
+border-radius:20px;
+}
+
+/* SKILLS */
+
+.skill{
+margin-bottom:20px;
+}
+
+.skill-title{
+display:flex;
+justify-content:space-between;
+}
+
+.progress{
+height:10px;
+background:#ddd;
+border-radius:50px;
+overflow:hidden;
+}
+
+.progress span{
+display:block;
+height:100%;
+background:linear-gradient(45deg,#4f46e5,#c026d3);
+}
+
+/* PORTFOLIO */
+
+.portfolio-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.portfolio-item{
+background:#fff;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.portfolio-item img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.portfolio-item h3{
+padding:15px;
+}
+
+/* CERTIFICATES */
+
+.cert-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.cert-card{
+background:#fff;
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+text-align:center;
+}
+
+.cert-card img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.rating{
+color:gold;
+font-size:20px;
+margin-top:10px;
+}
+
+/* CAREER */
+
+.timeline{
+position:relative;
+max-width:900px;
+margin:auto;
+}
+
+.timeline::before{
+content:'';
+position:absolute;
+left:50%;
+width:4px;
+height:100%;
+background:#4f46e5;
+}
+
+.timeline-item{
+background:#fff;
+padding:20px;
+width:45%;
+margin-bottom:30px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.left{
+margin-right:auto;
+}
+
+.right{
+margin-left:auto;
+}
+
+/* SERVICES */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+/* BLOG */
+
+.blog-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+/* TESTIMONIALS */
+
+.testimonial{
+background:#fff;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+/* Skills */
+
+.Skills {
+background:#fff;
+padding:30px;
+border-radius:15px;
+text-align:left;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+/* VISSION */
+
+.Vission{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+.Vission img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.li{
+    text-align:left;
+}
+/* CONTACT */
+
+.contact-form{
+max-width:700px;
+margin:auto;
+}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+.contact-form button{
+padding:15px 30px;
+background:linear-gradient(45deg,#4f46e5,#c026d3);
+color:white;
+border:none;
+border-radius:50px;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+background:#111827;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+/* MOBILE */
+
+.menu-btn{
+display:none;
+font-size:30px;
+cursor:pointer;
+}
+
+@media(max-width:768px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero-content,
+.hero-image{
+width:100%;
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+nav ul{
+display:none;
+position:absolute;
+top:80px;
+left:0;
+width:100%;
+background:white;
+flex-direction:column;
+padding:20px;
+}
+
+nav ul.show{
+display:flex;
+}
+
+nav ul li{
+margin:15px 0;
+}
+
+.menu-btn{
+display:block;
+}
+
+.timeline::before{
+display:none;
+}
+
+.timeline-item{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NAZIFI</div>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<nav>
+<ul id="menu">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#portfolio">Project</a></li>
+<li><a href="#certificates">Certificates</a></li>
+<li><a href="#career">Career</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#blog">Blog</a></li>
+<li><a href="#Vission">Vission</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="#contact">Skills</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+<h4>HEY THERE!</h4>
+<h1>MUHAMMAD NAZIFI</h1>
+<h3>Student | Researcher | Web Developer| Aspiring Software Developer|Passionate About Technology & Innovation|Lifelong learner</h3>
+
+<p>
+Welcome to my personal portfolio website.
+I showcase my education, skills, certificates,
+projects and professional career journey.
+</p>
+
+<a href="https://wa.me/2348104533334" target="_blank" class="btn">Hire Me</a>
+ 
+<div class="counter">
+
+<div class="card">
+<h3 class="count" data-target="100">0</h3>
+<p>Students Taught</p>
+</div>
+
+<div class="card">
+<h3 class="count" data-target="20">3</h3>
+<p>Projects</p>
+</div>
+
+<div class="card">
+<h3 class="count" data-target="5">5</h3>
+<p>Certificates</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+<div class="hero-shape"></div>
+<img src="nazifi.jpg" alt="hero image">
+</div>
+
+</section>
+
+<section id="about">
+
+<h2>About Me</h2>
+
+<div class="about-grid">
+<img src="nazifi.jpg">
+
+<div>
+
+<p>
+    Hello! I'm Muhammad Nazifi, a passionate Level 200 Computer Science student with a strong interest in technology, programming, and software development. I enjoy learning new programming languages, building web applications, and solving real-world problems through innovative technological solutions.
+
+    I am continuously developing my skills in HTML, CSS, JavaScript, Python, C++, database management, and computer networking. My goal is to become a professional software developer and technology entrepreneur, creating digital solutions that make a positive impact on society.
+    
+    Apart from academics, I enjoy working on personal coding projects, exploring new technologies, and improving my problem-solving abilities. I believe in continuous learning, teamwork, creativity, and dedication as the foundation of success in the technology industry.
+    
+    I am always open to learning, collaborating on exciting projects, and connecting with people who share a passion for technology and innovation.
+</p>
+
+<br>
+
+<div class="skill">
+<div class="skill-title">
+<span>HTML</span>
+<span>40%</span>
+</div>
+<div class="progress">
+<span style="width:95%"></span>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>CSS</span>
+<span>35%</span>
+</div>
+<div class="progress">
+<span style="width:90%"></span>
+</div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>JavaScript</span>
+<span>15%</span>
+</div>
+<div class="progress">
+<span style="width:85%"></span>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="portfolio">
+
+<h2>Project</h2>
+
+<div class="portfolio-grid">
+
+<div class="portfolio-item">
+<img src="sample4.jpeg">
+<h3>Project One</h3>
+</div>
+
+<div class="portfolio-item">
+<img src="sample2.jpeg">
+<h3>Project Two</h3>
+</div>
+
+<div class="portfolio-item">
+<img src="sample1.jpeg">
+<h3>Project Three</h3>
+</div>
+
+</div>
+
+</section>
+
+<section id="certificates">
+
+<h2>FreeCodeCamp Certificates</h2>
+
+<div class="cert-grid">
+<div class="cert-card">
+<img src="cert1.jpeg">
+<h3> Responsive Web Design Certificate</h3>
+<a href="https://www.freecodecamp.org/certification/nazifimuhammad/responsive-web-design-v9">Click Here to Verify my certificate</a>
+<div class="rating">★★★★☆</div>
+</div>
+
+<div class="cert-card">
+    <img src="nill.jpeg">
+    <a href="#home"> In view</a>
+    <h3>JavaScript</h3>
+    <div class="rating">★★★★☆</div>
+    </div>
+
+<div class="cert-card">
+<img src="cert2.jpeg">
+<a href="https://www.freecodecamp.org/certification/nazifimuhammad/responsive-web-design"> Click Here to Verify my certificate</a>
+<h3>Legacy responsive-web-design-v9</h3>
+<div class="rating">★★★★☆</div>
+</div>
+
+</div>
+</section>
+
+
+       <!-- Multimedia Gallery Section -->
+       <section class="gallery">
+
+        <h1>Multimedia Gallery</h1>
+  
+        <p>
+          This page demonstrates the use of HTML multimedia elements including
+          audio, video, iframe, and embedded YouTube videos.
+      </p>
+  
+      <!-- Audio Section -->
+      <div class="card">
+          <h2>Audio Element</h2>
+  
+          <p>
+              The Audio Content.
+          </p>
+  
+          <audio controls>
+              <source src="bbc.mpeg" type="audio/mpeg">
+              Your browser does not support the audio element.
+          </audio>
+      </div>
+  
+      <!-- Video Section -->
+      <div class="card">
+          <h2>Video Element</h2>
+  
+          <p>
+              My Video.
+          </p>
+  
+          <video width="800" height="500"controls poster="images/videobanner.jpg"
+              <source src="my video.mp4" type="video/mp4">
+              Your browser does not support the video element.
+          </video>
+      </div>
+  
+      <!-- Iframe Section -->
+      <div class="card">
+          <h2>Iframe Element</h2>
+  
+          <p>
+              The iframe below displays .
+          </p>
+  
+          <iframe
+              src="https://nazifimuhammad.vercel.app/"
+              width="100%"
+              height="400"
+              title="my about page">
+          </iframe>
+      </div>
+  
+      <!-- YouTube Video Section -->
+      <div class="card">
+      <h2>YouTube Video</h2>
+  
+      <p>
+          Learn Circuit Simplification.
+      </p>
+  
+      <iframe
+          width="100%"
+          height="400"
+          src="https://www.youtube.com/embed/q-j49g5GXog?start=317"
+          title="HTML and CSS Tutorial"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+      </iframe>
+  </div>
+  </section>
+
+<section id="career">
+
+<h2>Career Journey</h2>
+<div class="timeline">
+
+<div class="timeline-item left">
+<h3>2020</h3>
+<p>ICT Directorate SRCOE, KANO (SIWES)</p>
+</div>
+
+<div class="timeline-item right">
+<h3>2022</h3>
+<p>Mentor at Academic Staff CAFE (srcoe)</p>
+</div>
+
+<div class="timeline-item left">
+<h3>2024</h3>
+<p> 3MTT Asistant Instructor (SRCOE)</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<h2>Services</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Teaching</h3>
+<p>Professional teaching services.</p>
+</div>
+
+<div class="card">
+<h3>Research Writing</h3>
+<p>Academic research assistance.</p>
+</div>
+
+<div class="card">
+<h3>Web Development</h3>
+<p>Modern website creation.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="blog">
+
+<h2>Blog</h2>
+
+<div class="blog-grid">
+
+<div class="card">
+<h3>Education</h3>
+<p>Latest educational articles.</p>
+</div>
+
+<div class="card">
+<h3>Technology</h3>
+<p>Technology updates.</p>
+</div>
+
+<div class="card">
+<h3>Research</h3>
+<p>Research publications.</p>
+</div>
+
+</div>
+ 
+
+<section>
+
+    <h2>Educational Background</h2>
+    
+    <div class="testimonial">
+    <p>
+    "Northwest University, Kano."
+    </p>
+    <br>
+    <strong>Bsc.Computer Science</strong> <br>
+    <strong>Level 200</strong>
+    </div>
+    
+    </section>
+    
+<section>
+
+    <h2>Skills and Attribute</h2>
+    
+    <div class="testimonial">
+ <li> •	Excellent Computing Skills</li> 
+ <li> •	Website Development skills with HTML,CSS,JS  </li> 
+ <li> •	Fast learner</li> 
+ <li> •	Proficiency in Verbal and Written communication</li> 
+ <li> •	Excellent working relationship. </li> 
+ <li> •	Team spirit </li> 
+ <li>•	High level of pressure resistance</li>
+ <li>•	Excellent in Time Management</li>
+    </div>
+    
+    </section>
+<section>
+
+<h2>Vission</h2>
+
+<div class="testimonial">
+<p>
+  
+
+My vision as a  Computer Science student is to become a highly skilled, innovative, and ethical computer scientist who uses technology to solve real-world problems and contribute to the development of society. I aim to acquire strong knowledge in programming, software development, database management, networking, cybersecurity, and artificial intelligence through dedication, hard work, and continuous learning.
+
+As I progress in my studies, I aspire to improve my practical skills by working on projects, participating in coding competitions, and collaborating with other students and professionals. I believe that practical experience, alongside theoretical knowledge, is essential for becoming a competent computer scientist.
+
+In the future, I hope to develop software applications and technological solutions that will improve education, healthcare, business, agriculture, and other sectors. I also plan to become an entrepreneur by establishing a technology company that creates employment opportunities and promotes digital innovation.
+
+Furthermore, I am committed to maintaining high ethical standards, being responsible in the use of technology, and continuously updating my knowledge to keep pace with the rapidly changing field of computer science.
+
+lastly, my vision is to graduate with excellent academic performance, become a professional software developer and technology innovator, contribute positively to society, and inspire others through creativity, integrity, and lifelong learning.
+</p>
+<br>
+<strong>.</strong>
+</div>
+
+</section>
+<section>
+
+    <h2>Testimonials</h2>
+    
+    <div class="testimonial">
+    <p>
+        "Muhammad developed my project with professionalism and creativity. I highly recommend him for web development and computer-related projects."
+    </p>
+    <br>
+    <strong>Client Name</strong>
+    </div>
+    
+    </section>
+
+<section id="contact">
+
+<h2>Contact Me</h2>
+
+<form class="contact-form">
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<input type="block" placeholder="Phone Number">
+
+<textarea rows="6" placeholder="Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</section>
+
+<footer>
+<p>© 2026 my-Portfolio. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("show");
+}
+
+let counters=document.querySelectorAll('.count');
+
+counters.forEach(counter=>{
+
+let update=()=>{
+
+let target=+counter.getAttribute('data-target');
+let count=+counter.innerText;
+
+let increment=target/100;
+
+if(count<target){
+counter.innerText=Math.ceil(count+increment);
+setTimeout(update,20);
+}else{
+counter.innerText=target;
+}
+
+};
+
+update();
+
+});
+
+</script>
+
+</body>
+</html>
